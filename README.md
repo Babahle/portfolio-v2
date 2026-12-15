@@ -37,10 +37,21 @@ src/
   styles/      tokens.css, base.css (global only)
   components/  design-system components
   pages/       one file per route
-  content/     page copy as typed TS objects
-  assets/      icons/, photos/
+  content/     page copy as typed TS objects (shapes in types.ts)
+  assets/      icons/ (currentColor SVGs), photos/, fonts/
   router/      route table
 ```
+
+### Component names
+
+Components with a single-word name get a `Site` prefix, because ESLint's `vue/multi-word-component-names` rejects single words and `Button` and `Footer` clash with HTML elements:
+`SiteIcon`, `SiteLogo`, `SiteButton`, `SiteTag`, `SiteNavigation`, `SiteFooter`.
+The rest already have two words (`NavLink`, `SectionHeader`, `ProjectRow`, `ContactRow`, `InfoRow`, `PhotoCard`).
+
+### Content
+
+Copy lives in `src/content/*.ts` so the components have no hardcoded text: `nav`, `site` (contact and booking details), `timeline`, `projects` and `gallery`.
+Only settled facts are in there so far. The client gallery must not be published until the consent in `TODO.md` is sorted.
 
 ## Routes
 
