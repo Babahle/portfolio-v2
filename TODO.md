@@ -19,13 +19,14 @@ The v1 design is done. This is the Vue 3 build, phase by phase. Get each phase w
 
 ## Phase 1: Foundations (tokens and global styles)
 - [x] `styles/tokens.css`: the 8 colour tokens as CSS custom properties (ink, muted, accent, surface, surface-raised, line, line-strong, etc.)
-- [ ] Type scale: the 9 type styles as utility classes (e.g. `.t-display`, `.t-mono-sm`)
-- [ ] Spacing scale, and the 2 corner styles (square and pill)
-- [ ] Fonts: JetBrains Mono, plus Clash Display with a **Space Grotesk fallback** until you have the font files
-- [ ] `styles/base.css`: reset, one background colour, and the 830px single column with 120px between sections
-- [ ] Scope bare-link styles with `a:where(:not([class]))` so they never override component classes
-- [ ] Global motion: 150ms colour transitions, all turned off under `prefers-reduced-motion`
-- [ ] Global focus: `:focus-visible` only, 2px solid accent, 3px offset. Never remove it
+- [x] Type scale: the 9 type styles as `--text-*` shorthand tokens plus `.t-heading-1` to `.t-heading-6`, `.t-body`, `.t-small`, `.t-muted` classes (`styles/type.css`)
+- [x] Spacing scale, and the 2 corner styles (square and pill)
+- [x] Fonts (`styles/fonts.css`): JetBrains Mono (Fontsource, family name is `JetBrains Mono Variable`) and the self-hosted Clash Display. The Space Grotesk fallback is gone because the font file is in the repo now
+- [x] `styles/base.css`: reset, one background colour, and the `.page` column (830px, 120px between sections, 1rem side margin on small screens)
+- [x] Scope bare-link styles with `a:where(:not([class]))` so they never override component classes
+- [x] Global motion: 150ms colour transitions, all turned off under `prefers-reduced-motion`
+- [x] Global focus: `:focus-visible` only, 2px solid accent, 3px offset (`--focus-offset` overrides it). Never remove it
+- [ ] Check the mobile side margin (`--page-pad`) and the 120px section gap against the 390 screens in Phase 4
 
 ## Phase 2: Components
 Build them in this order, simplest first. Check each one against the interaction states board.

@@ -1,0 +1,41 @@
+/* Type scale utility classes (Phase 1). Each one is the matching --text-* token.
+   Colour is deliberately not set here: small text is usually ink-muted, but
+   that's the component's call. */
+.t-heading-1 {
+  font: var(--text-heading-1);
+  letter-spacing: -0.01em;
+}
+
+.t-heading-2 {
+  font: var(--text-heading-2);
+  letter-spacing: -0.01em;
+}
+
+.t-heading-3 {
+  font: var(--text-heading-3);
+}
+
+.t-heading-4 {
+  font: var(--text-heading-4);
+}
+
+.t-heading-5 {
+  font: var(--text-heading-5);
+}
+
+.t-heading-6 {
+  font: var(--text-heading-6);
+}
+
+.t-body {
+  font: var(--text-body);
+}
+
+.t-small {
+  font: var(--text-small);
+}
+
+/* Fine print only. Never for anything a visitor needs to read. */
+.t-muted {
+  font: var(--text-muted);
+}
