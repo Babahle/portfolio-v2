@@ -1,0 +1,13 @@
+/* Fonts (Phase 1). Must stay first: @import rules are ignored after any other rule. */
+
+/* JetBrains Mono: variable weight axis only (no italics), from the Fontsource package. */
+@import '@fontsource-variable/jetbrains-mono/wght.css';
+
+/* Clash Display: self-hosted variable font. The file's weight axis runs 200 to 700. */
+@font-face {
+  font-family: 'Clash Display';
+  src: url('../assets/fonts/ClashDisplay-Variable.woff2') format('woff2');
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}

@@ -1,24 +1,61 @@
-/* Design tokens: colours, type scale, spacing, corners (Phase 1). */
+/* Design tokens: colours, type scale, spacing, corners, motion (Phase 1). */
 :root {
   /* Palette */
-  --accent: #EF4444;
+  --accent: #ef4444;
 
   /* Surface */
-  --surface: #18181B;
-  --surface-raised: #2F2F2F;
+  --surface: #18181b;
+  --surface-raised: #2f2f2f;
 
   /* On */
   --on-accent: var(--surface);
 
   /* Ink */
-  --ink: #E4E4E7;
-  --ink-muted: #A1A1AA;
+  --ink: #e4e4e7;
+  --ink-muted: #a1a1aa;
 
   /* Line */
-  --line: #FFFFFF1F;
-  --line-strong: #E4E4E74D;
+  --line: #ffffff1f;
+  --line-strong: #e4e4e74d;
 
-  /* Typescale */
-  --heading-1-size:2
+  /* Fonts
+     Fontsource registers the family as "JetBrains Mono Variable", not
+     "JetBrains Mono", so the stack has to use that exact name. */
+  --font-display: 'Clash Display', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
+  /* Type scale: `font` shorthand = weight size/line-height family.
+     Use them as `font: var(--text-heading-1)`, or with the .t-* classes in type.css. */
+  --text-heading-1: 600 3.8125rem/1.15 var(--font-display);
+  --text-heading-2: 600 3rem/1.22 var(--font-display);
+  --text-heading-3: 500 2.4375rem/1.2 var(--font-display);
+  --text-heading-4: 500 1.953125rem/1.25 var(--font-display);
+  --text-heading-5: 500 1.5625rem/1.3 var(--font-display);
+  --text-heading-6: 400 1.25rem/1.25 var(--font-display);
+  --text-body: 400 1rem/1.4 var(--font-mono);
+  --text-small: 400 0.75rem/1.5 var(--font-mono);
+  --text-muted: 400 0.625rem/1.4 var(--font-mono);
+
+  /* Spacing (rem on a 16px root, so it scales with the user's font size) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-14: 3.5rem;
+
+  /* Page layout */
+  --column: 51.875rem; /* 830px */
+  --section-gap: 7.5rem; /* 120px */
+  --gutter: 7.625rem; /* side margin on the 1440 desktop frame */
+  --page-pad: var(--space-4); /* minimum side margin on small screens */
+
+  /* Corners: the system is square everywhere except pills */
+  --radius-none: 0;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --duration: 150ms;
 }

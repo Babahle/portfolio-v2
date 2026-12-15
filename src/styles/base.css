@@ -1,1 +1,104 @@
 /* Global styles: reset, page column, links, motion, focus (Phase 1). */
+
+/* Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--surface);
+  color: var(--ink);
+  font: var(--text-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* Form controls don't inherit fonts or colour by default. */
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+/* Headings and paragraphs get their look from the .t-* classes, not browser defaults. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font: inherit;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+/* Page column: one 830px column, centred, with 120px between sections.
+   The spacing lives on the parent (gap), so sections never need margins.
+   min() keeps a small side margin when the screen is narrower than the column. */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+  width: min(var(--column), 100% - 2 * var(--page-pad));
+  margin-inline: auto;
+}
+
+/* Links
+   :where() has zero specificity, so this only has the weight of a bare `a`.
+   Any component class (which has more) wins without a fight. */
+a:where(:not([class])) {
+  color: var(--ink);
+  text-decoration-line: underline;
+  text-underline-offset: 3px;
+  transition: color var(--duration) ease;
+}
+
+a:where(:not([class])):hover {
+  color: var(--accent);
+}
+
+/* Focus: keyboard only, never removed.
+   A component can change the gap by setting --focus-offset (project rows use 6px).
+   Custom properties inherit, so setting it on a parent reaches the focused link inside. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: var(--focus-offset, 3px);
+}
+
+/* Motion: turn all transitions and animations off for people who ask for less movement. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
