@@ -30,8 +30,8 @@ The v1 design is done. This is the Vue 3 build, phase by phase. Get each phase w
 ## Phase 2: Components
 Build them in this order, simplest first. Check each one against the interaction states board.
 
-- [ ] Decide on names for the single-word components (Icon, Logo, Button, Tag, Navigation, Footer). ESLint's `vue/multi-word-component-names` rejects them, and `Button`/`Footer` also clash with HTML elements
-- [ ] **Icon**: camera, code, git, server, mail, LinkedIn, Instagram, arrows (inline SVG, `currentColor`)
+- [x] Decide on names for the single-word components (Icon, Logo, Button, Tag, Navigation, Footer). ESLint's `vue/multi-word-component-names` rejects them, and `Button`/`Footer` also clash with HTML elements. Decision: `Site` prefix (`SiteIcon`, `SiteLogo`, `SiteButton`, `SiteTag`, `SiteNavigation`, `SiteFooter`). Empty shells are in `src/components`
+- [ ] **Icon**: camera, code, git, server, mail, LinkedIn, Instagram, arrows (inline SVG, `currentColor`). The 9 SVG files are already in `src/assets/icons`; you decide how to load them (e.g. `?raw` imports vs. inline paths)
 - [ ] **Logo**: the "Content" panda; rotates 6° on hover so it stands upright
 - [ ] **Button**: primary and filled variants
   - [ ] Hover: fill steps toward ink (`color-mix` 82/18) and the label keeps its colour. Primary gets surface-raised plus the line-strong outline
